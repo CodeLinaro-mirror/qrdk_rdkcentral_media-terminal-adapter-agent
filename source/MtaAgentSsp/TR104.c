@@ -180,6 +180,7 @@ int handle_mta_TR104_reset(const char* buffer){
     char matchstr[] = "ResetNow";
 
     CcspTraceDebug(("%s: Entering \n", __FUNCTION__));
+    CcspTraceInfo(("%s: buffer=[%s]\n", __FUNCTION__, buffer));
 
     if (buffer == NULL) {
          CcspTraceInfo(("%s: buffer is NULL \n", __FUNCTION__));
@@ -203,6 +204,8 @@ int handle_mta_TR104_reset(const char* buffer){
     while (token != NULL) 
     {
         CcspTraceDebug(("%s: token=%s saveptr=%s\n", __FUNCTION__, token, saveptr));
+	CcspTraceInfo(("%s: Comparing token=[%s] with matchstr=[%s]\n", __FUNCTION__, token, matchstr));
+
         if (strcmp(token, matchstr) == 0) {
             CcspTraceInfo(("%s: MTA TR104 ResetNow is set \n", __FUNCTION__));
             emtaResetNow = true;
@@ -212,6 +215,7 @@ int handle_mta_TR104_reset(const char* buffer){
         token = strtok_r(NULL, ".", &saveptr);
     }
 
+    CcspTraceInfo(("%s: Outside the while loop\n", __FUNCTION__));
     if (!emtaResetNow) {
         CcspTraceInfo(("%s: ResetNow is not set \n", __FUNCTION__));
     }
